@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | AI Researcher</title>
+    <style>
+        /* 最小限で清潔感のあるCSSデザイン */
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; margin: 0; color: #333; background-color: #f9f9f9; }
+        header { background: #2c3e50; color: #fff; padding: 3rem 1rem; text-align: center; }
+        header h1 { margin: 0 0 0.5rem 0; font-size: 2rem; }
+        header p { margin: 0; color: #bdc3c7; }
+        section { padding: 2.5rem 1rem; max-width: 800px; margin: 0 auto; }
+        h2 { border-bottom: 2px solid #2c3e50; padding-bottom: 0.5rem; color: #2c3e50; }
+        
+        /* プロジェクトカードのデザイン */
+        .project-card { background: #fff; border: 1px solid #e0e0e0; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .project-card:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .project-card h3 { margin-top: 0; color: #2980b9; }
+        .tech-tag { display: inline-block; background: #ecf0f1; color: #34495e; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; margin-right: 0.5rem; margin-top: 0.5rem; font-weight: bold; }
+        .project-link { display: inline-block; margin-top: 1rem; color: #fff; background: #3498db; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }
+        .project-link:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Shin Hatabara</h1>
+        <p>AI Researcher / Software Engineer Candidate</p>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>大学でAI・機械学習を専攻しています。Pythonを用いたデータ分析や、モデルの実装に取り組んでおり、技術を通じて現実の課題を解決することに興味があります。</p>
+    </section>
+
+    <section id="works">
+        <h2>Works / Projects</h2>
+        <div id="projects-container"></div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>GitHub: <a href="https://github.com/sabanoid">@sabanoid</a></p>
+    </section>
+
+    <script>
+        // 【データ管理部】
+        // 新しい作品ができたら、この配列にオブジェクトを追加するだけでサイトに反映されます。
+        const projects = [
+            {
+                title: "(demo)画像認識を用いた〇〇分類AI",
+                description: "CNN（畳み込みニューラルネットワーク）を用いて、特定の画像をリアルタイムで分類するモデルを構築。精度〇〇%を達成しました。",
+                tech: ["Python", "PyTorch", "OpenCV"],
+                link: "https://github.com/yourusername/project1"
+            },
+            {
+                title: "(demo)〇〇データを用いた予測モデリング",
+                description: "Kaggleのデータセットを活用し、EDA（探索的データ分析）からLightGBMを用いた予測モデルの構築までを一貫して行いました。",
+                tech: ["Python", "Pandas", "Scikit-learn"],
+                link: "https://github.com/yourusername/project2"
+            },
+            {
+                title: "(demo)GradioによるAIデモアプリ",
+                description: "作成した推論モデルをブラウザ上で簡単に試せるように、Gradioを用いてWeb UIを実装しました。",
+                tech: ["Python", "Gradio", "Hugging Face Spaces"],
+                link: "https://huggingface.co/spaces/yourusername/demo"
+            }
+        ];
+
+        // 【描画処理部】
+        // DOM（HTML要素）の読み込みが完了したら実行される処理
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("projects-container");
+            
+            projects.forEach(proj => {
+                // カード要素の作成
+                const card = document.createElement("div");
+                card.className = "project-card";
+                
+                // タグのHTMLを生成
+                const tagsHtml = proj.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
+                
+                // カード内のHTMLを組み立てて流し込む
+                card.innerHTML = `
+                    <h3>${proj.title}</h3>
+                    <p>${proj.description}</p>
+                    <div>${tagsHtml}</div>
+                    <a href="${proj.link}" class="project-link" target="_blank" rel="noopener noreferrer">詳細を見る / GitHub</a>
+                `;
+                
+                container.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>
